@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="radial-gradient" cx="0.189" cy="0.163" r="0.793" gradientTransform="matrix(0.579, 0.815, -0.815, 0.579, 0.212, -0.085)" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#8fa8ff"/>
+      <stop offset="1" stop-color="#2d52f6"/>
+    </radialGradient>
+  </defs>
+  <path id="favicon" d="M377.81,1119.025a31.86,31.86,0,0,1,10.255,1.96V1142l16.574-7.091a32.018,32.018,0,0,1-26.83,48.12Zm10.255,33.23v18.88l8.616-3.694v-18.878Zm-43.078-1.23a32,32,0,0,1,31.181-32v8.608l-12.717,5.746v34.472l12.717,5.745v9.429A32,32,0,0,1,344.988,1151.025Z" transform="translate(-344.988 -1119.025)" fill="url(#radial-gradient)"/>
+</svg>

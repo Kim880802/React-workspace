@@ -1,0 +1,41 @@
+:root {
+  --color-primary: 45, 82, 246; /* #2D52F6 */
+  --color-primary-dark: 31, 63, 214; /* #1F3FD6 */
+  --color-primary-light: 143, 168, 255; /* #8FA8FF */
+  --color-accent: 106, 92, 255; /* #6A5CFF */
+  --color-text-primary: 22, 35, 59; /* #16233B */
+  --color-text-secondary: 65, 80, 109; /* #41506D */
+  --color-text-muted: 92, 107, 136; /* #5C6B88 */
+  --color-text-subtle: 140, 151, 173; /* #8C97AD */
+  --color-white: 255, 255, 255; /* #FFFFFF */
+  --color-surface-blue-soft: 245, 248, 255; /* #F5F8FF */
+  --color-surface-blue-subtle: 247, 249, 255; /* #F7F9FF */
+  --color-surface-blue-muted: 242, 245, 255; /* #F2F5FF */
+  --color-surface-gray-light: 247, 248, 252; /* #F7F8FC */
+  --color-navy-dark: 17, 26, 46; /* #111A2E */
+  --color-navy-deep: 13, 23, 56; /* #0D1738 */
+  --color-border-light: 219, 228, 239; /* #DBE4EF */
+  --color-gray-light: 232, 232, 232; /* #E8E8E8 */
+  --color-gray-medium: 184, 184, 184; /* #B8B8B8 */
+}
+
+.container {
+  width: min(100% - 2rem, 74rem);
+  margin-inline: auto;
+}
+
+.page-content {
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.page-content h1 {
+  margin: 0;
+  color: #102448;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1.15;
+}
+
+.page-content > a {
+  display: inline-block;
+  margin-top: 1.5rem;
+}

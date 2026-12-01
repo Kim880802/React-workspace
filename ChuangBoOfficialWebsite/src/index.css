@@ -1,0 +1,31 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Use the existing site container and base styles. */
+@source not inline("container");
+
+/* App.css stores --color-white as raw RGB channels. */
+@theme inline {
+  --color-white: rgb(255 255 255);
+}
+
+:root {
+  font-family: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  line-height: 1.5;
+  color: #18243b;
+  background: #f5f8fd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a:focus-visible {
+  outline: 2px solid #2457bf;
+  outline-offset: 3px;
+}

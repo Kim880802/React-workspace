@@ -1,0 +1,95 @@
+.section-link {
+  position: relative;
+  display: inline-grid;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  place-items: center;
+  border: 1px solid rgba(var(--color-primary), 0.22);
+  border-radius: 0;
+  color: rgb(var(--color-text-muted));
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.section-link:is(:hover, :focus-visible) {
+  border-color: rgba(var(--color-primary), 0.36);
+  color: rgb(var(--color-primary));
+}
+
+.section-link::before,
+.section-link::after,
+.section-link-arrow,
+.section-link-arrow::before,
+.section-link-arrow::after {
+  height: 4px;
+  border-radius: 999px;
+  background-color: currentColor;
+}
+
+.section-link::before,
+.section-link::after {
+  position: absolute;
+  top: calc(50% - 2px);
+  width: 4px;
+  content: '';
+  transition: opacity 300ms ease;
+}
+
+.section-link::before {
+  inset-inline-start: 9px;
+}
+
+.section-link::after {
+  inset-inline-end: 9px;
+}
+
+.section-link-arrow {
+  position: relative;
+  width: 4px;
+  transition: width 300ms ease;
+}
+
+.section-link-arrow::before,
+.section-link-arrow::after {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  width: 0;
+  content: '';
+  transform-origin: right center;
+  transition: width 300ms ease, transform 300ms ease;
+}
+
+.section-link:is(:hover, :focus-visible)::before,
+.section-link:is(:hover, :focus-visible)::after {
+  opacity: 0;
+}
+
+.section-link:is(:hover, :focus-visible) .section-link-arrow {
+  width: 24px;
+}
+
+.section-link:is(:hover, :focus-visible) .section-link-arrow::before,
+.section-link:is(:hover, :focus-visible) .section-link-arrow::after {
+  width: 14px;
+  transition-delay: 300ms;
+}
+
+.section-link:is(:hover, :focus-visible) .section-link-arrow::before {
+  transform: rotate(-45deg);
+}
+
+.section-link:is(:hover, :focus-visible) .section-link-arrow::after {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-link,
+  .section-link::before,
+  .section-link::after,
+  .section-link-arrow,
+  .section-link-arrow::before,
+  .section-link-arrow::after {
+    transition: none;
+  }
+}

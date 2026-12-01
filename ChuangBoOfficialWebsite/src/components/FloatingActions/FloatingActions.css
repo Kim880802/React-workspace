@@ -1,0 +1,247 @@
+.floating-actions {
+  --floating-actions-size: 64px;
+  --floating-actions-gap: 8px;
+  --floating-actions-inset-right: max(clamp(0.75rem, 2vw, 1.75rem), env(safe-area-inset-right));
+  --floating-actions-inset-bottom: calc(
+    max(clamp(2rem, 4vw, 3rem), env(safe-area-inset-bottom))
+    + var(--floating-actions-size) + var(--floating-actions-gap)
+  );
+  position: fixed;
+  z-index: 5;
+  right: var(--floating-actions-inset-right);
+  bottom: var(--floating-actions-inset-bottom);
+}
+
+.floating-actions-control {
+  display: flex;
+  width: var(--floating-actions-size);
+  height: var(--floating-actions-size);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(var(--color-white));
+  box-shadow: 0 8px 24px rgba(var(--color-navy-deep), 0.18);
+  color: rgb(var(--color-text-secondary));
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  --icon-color: currentColor;
+}
+
+.floating-actions-control svg {
+  transition: scale 180ms ease;
+}
+
+.floating-actions-control:is(:hover, :focus-visible, [aria-expanded='true']) {
+  color: rgb(var(--color-primary));
+}
+
+.floating-actions-control:is(:hover, :focus-visible, [aria-expanded='true']) svg {
+  scale: 1.1;
+}
+
+.floating-actions-consult > .floating-actions-control {
+  transition: row-gap 220ms ease, color 160ms ease;
+}
+
+.floating-actions-consult > .floating-actions-control:is(:hover, :focus-visible, [aria-expanded='true']) {
+  row-gap: 0;
+}
+
+.floating-actions-consult-label {
+  height: 1.25em;
+  overflow: hidden;
+  transition: height 220ms ease, opacity 180ms ease, translate 220ms ease;
+}
+
+.floating-actions-control:is(:hover, :focus-visible, [aria-expanded='true']) .floating-actions-consult-label {
+  height: 0;
+  opacity: 0;
+  translate: 0 3px;
+}
+
+.floating-actions-control:focus-visible {
+  outline: 2px solid rgb(var(--color-primary));
+  outline-offset: 2px;
+}
+
+.floating-actions-back-to-top {
+  position: absolute;
+  top: calc(100% + var(--floating-actions-gap));
+  left: 0;
+}
+
+.floating-actions-panel-offset {
+  --floating-actions-panel-gap: 0.75rem;
+  position: absolute;
+  right: 100%;
+  bottom: 0;
+  width: min(23rem, calc(100vw - var(--floating-actions-inset-right) - var(--floating-actions-size) - 1rem));
+  padding-right: var(--floating-actions-panel-gap);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(0.5rem);
+  transition: opacity 200ms ease, transform 200ms ease, visibility 200ms;
+}
+
+.floating-actions-panel-offset::after {
+  position: absolute;
+  right: calc(var(--floating-actions-panel-gap) - 8px);
+  bottom: calc((var(--floating-actions-size) - 14px) / 2);
+  width: 8px;
+  height: 14px;
+  background: rgb(var(--color-white));
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  content: '';
+  pointer-events: none;
+}
+
+.floating-actions-panel-offset[data-open='true'] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.floating-actions-panel {
+  max-height: calc(100dvh - var(--floating-actions-inset-bottom) - 1rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: rgb(var(--color-white));
+  box-shadow: 0 12px 36px rgba(var(--color-navy-deep), 0.18);
+  color: rgb(var(--color-text-secondary));
+  font-size: 13px;
+}
+
+.floating-actions-panel-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.75rem 0.5rem;
+}
+
+.floating-actions-panel-row--option {
+  --floating-actions-guide-travel: 24px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) calc(16px + var(--floating-actions-guide-travel));
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.floating-actions-panel-row--option:is(:hover, :focus-visible) {
+  background: rgba(var(--color-primary), 0.04);
+}
+
+.floating-actions-panel-guide {
+  align-self: center;
+  justify-self: end;
+  opacity: 0;
+  transform: translateX(calc(-1 * var(--floating-actions-guide-travel)));
+  transition: transform 220ms ease-out, opacity 220ms ease-out;
+  --icon-color: rgba(var(--color-primary), 0.5);
+}
+
+.floating-actions-panel-row--option:is(:hover, :focus-visible) .floating-actions-panel-guide {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.floating-actions-panel-icon {
+  display: grid;
+  flex: none;
+  width: 1.875rem;
+  height: 1.875rem;
+  place-items: center;
+  --icon-color: rgb(var(--color-text-primary));
+}
+
+.floating-actions-panel-row--option:is(:hover, :focus-visible) .floating-actions-panel-icon {
+  --icon-color: rgb(var(--color-primary));
+}
+
+.floating-actions-panel strong {
+  color: rgb(var(--color-text-primary));
+  font-size: 14px;
+}
+
+.floating-actions-panel dl,
+.floating-actions-panel dd,
+.floating-actions-panel p {
+  margin: 0;
+}
+
+.floating-actions-panel p {
+  margin-top: 0.1875rem;
+}
+
+.floating-actions-panel a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.floating-actions-panel-row--option:is(:hover, :focus-visible) strong,
+.floating-actions-contact-details a:is(:hover, :focus-visible) {
+  color: rgb(var(--color-primary));
+}
+
+.floating-actions-contact-details {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.floating-actions-contact-details dt {
+  color: rgb(var(--color-text-primary));
+  font-weight: 600;
+}
+
+.floating-actions-panel-qr {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.5rem;
+  border-top: 1px solid rgba(var(--color-primary), 0.09);
+}
+
+.floating-actions-panel-qr img {
+  display: block;
+  flex: none;
+  object-fit: contain;
+}
+
+.floating-actions-panel-qr-copy p {
+  text-wrap: balance;
+}
+
+.floating-actions-qr-placeholder {
+  display: grid;
+  flex: none;
+  width: 96px;
+  height: 96px;
+  place-items: center;
+  border: 1px dashed rgba(var(--color-primary), 0.22);
+  background: rgb(var(--color-surface-blue-subtle));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-actions-control svg,
+  .floating-actions-consult > .floating-actions-control,
+  .floating-actions-consult-label,
+  .floating-actions-panel-offset,
+  .floating-actions-panel-guide {
+    transition: none;
+  }
+}
